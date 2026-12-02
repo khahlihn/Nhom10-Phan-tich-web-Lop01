@@ -1,0 +1,361 @@
+{
+  "name": "EVODA AI Agent SEO workflow (N10)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6387e865-a850-42b0-9bb9-80eae5fdf5b3",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c",
+          "mode": "list",
+          "cachedResultName": "content n8n workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 909625162,
+          "mode": "list",
+          "cachedResultName": "Trang tính2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c/edit#gid=909625162"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "cfe24d63-7165-400c-9c02-57afb2cca658",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "tuOy5RQJUTSiSOvQ",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Hàm giải mã JSON thông minh (tự phục hồi nếu \"body\" dính ngoặc kép thừa hoặc bị cắt ngắn)\nfunction parseAgentOutput(rawText) {\n  const cleaned = rawText\n    .replace(/^```json\\s*/i, '')\n    .replace(/```\\s*$/i, '')\n    .trim();\n\n  try {\n    return JSON.parse(cleaned);\n  } catch (e) {\n    const extractField = (key) => {\n      const regex = new RegExp(`\"${key}\"\\\\s*:\\\\s*\"([^\"\\\\\\\\]*(?:\\\\\\\\.[^\"\\\\\\\\]*)*)\"`);\n      const match = cleaned.match(regex);\n      return match ? JSON.parse(`\"${match[1]}\"`) : '';\n    };\n\n    const bodyMarker = cleaned.search(/\"body\"\\s*:\\s*\"/);\n    let bodyText = '';\n    if (bodyMarker !== -1) {\n      let afterMarker = cleaned.slice(bodyMarker).replace(/^\"body\"\\s*:\\s*\"/, '');\n      afterMarker = afterMarker.replace(/\"\\s*\\}\\s*$/, '');\n      bodyText = afterMarker\n        .replace(/\\\\n/g, '\\n')\n        .replace(/\\\\\"/g, '\"')\n        .replace(/\\\\\\\\/g, '\\\\')\n        .trim();\n\n      if (!/[.!?]$/.test(bodyText)) {\n        const lastPeriod = Math.max(bodyText.lastIndexOf('. '), bodyText.lastIndexOf('.\\n'));\n        if (lastPeriod > bodyText.length * 0.6) {\n          bodyText = bodyText.slice(0, lastPeriod + 1).trim();\n        }\n      }\n    }\n\n    return {\n      primary_keyword: extractField('primary_keyword'),\n      slug: extractField('slug'),\n      title: extractField('title'),\n      image: extractField('image'),\n      excerpt: extractField('excerpt'),\n      body: bodyText\n    };\n  }\n}\n\n// 2. Lấy dữ liệu bài viết từ node 'Message an Agent'\nconst rawAgentText = $('Message an Agent').first().json.text || '';\nconst postData = parseAgentOutput(rawAgentText);\n\nif (!postData.slug || !postData.title || !postData.body) {\n  throw new Error('Không tách được đủ dữ liệu bài viết từ Message an Agent.');\n}\n\n// 3. Lấy thông tin dòng từ node 'Lọc Key'\nconst topicMeta = $('Lọc Key').first().json;\n\n// 4. Đọc dữ liệu news.json hiện tại từ node 'HTTP Request' (cấu trúc gốc là { \"news\": [...] })\nconst rawResponse = $input.first().json.data;\nconst parsedRoot = typeof rawResponse === 'string' ? JSON.parse(rawResponse) : rawResponse;\nconst existingPosts = Array.isArray(parsedRoot.news) ? parsedRoot.news : [];\n\n// 5. Tính ID kế tiếp theo định dạng \"n6\", \"n7\"...\nconst maxIdNum = existingPosts.reduce((max, item) => {\n  const match = String(item.id || '').match(/(\\d+)/);\n  const num = match ? parseInt(match[1], 10) : 0;\n  return num > max ? num : max;\n}, 0);\nconst nextId = `n${maxIdNum + 1}`;\n\n// 6. Tạo ngày đăng chuẩn giờ Việt Nam (date: YYYY-MM-DD, displayDate: DD/MM/YYYY)\nconst nowVN = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));\nconst yyyy = nowVN.getFullYear();\nconst mm = String(nowVN.getMonth() + 1).padStart(2, '0');\nconst dd = String(nowVN.getDate()).padStart(2, '0');\n\nconst newPost = {\n  id: nextId,\n  slug: postData.slug,\n  title: postData.title,\n  date: `${yyyy}-${mm}-${dd}`,\n  displayDate: `${dd}/${mm}/${yyyy}`,\n  image: postData.image,\n  excerpt: postData.excerpt,\n  body: postData.body\n};\n\n// 7. Đưa bài mới lên đầu mảng (tránh trùng slug) và bọc lại đúng cấu trúc { \"news\": [...] }\nconst filteredPosts = existingPosts.filter(p => p.slug !== newPost.slug);\nconst updatedRoot = {\n  news: [newPost, ...filteredPosts]\n};\n\nreturn [\n  {\n    json: {\n      fileContent: JSON.stringify(updatedRoot, null, 2),\n      commitMessage: `feat(blog): add post ${newPost.slug}`,\n      row_number: topicMeta.row_number,\n      key_topic: topicMeta.key_topic,\n      primary_keyword: postData.primary_keyword,\n      status: 'published',\n      post_url: `https://evodasportswear.pages.dev/tin-tuc/bai-viet.html?slug=${newPost.slug}`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "53098293-fbc3-4a9a-99b2-f15194baa27b",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "dangthangk9-byte",
+          "mode": "list",
+          "cachedResultName": "dangthangk9-byte",
+          "cachedResultUrl": "https://github.com/dangthangk9-byte"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "evodasportswear",
+          "mode": "list",
+          "cachedResultName": "evodasportswear",
+          "cachedResultUrl": "https://github.com/dangthangk9-byte/evodasportswear"
+        },
+        "filePath": "data/news.json",
+        "fileContent": "={{ $json.fileContent }}",
+        "commitMessage": "={{ $json.commitMessage }}"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1520,
+        0
+      ],
+      "id": "5a894dc0-5d2e-43f5-bc37-09c79813d0de",
+      "name": "Edit a file",
+      "webhookId": "eb7292be-dba2-4ace-a3e6-a5379aa8126a",
+      "credentials": {
+        "githubApi": {
+          "id": "Z4F0rDH01C9pheDB",
+          "name": "GitHub account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/dangthangk9-byte/evodasportswear/refs/heads/main/data/news.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1056,
+        0
+      ],
+      "id": "ce5a4e43-b51a-4b41-8be9-878d00179d21",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json);\nconst publishedKeywords = [];\nlet targetRow = null;\n\nfor (const row of rows) {\n  // Tự động loại bỏ dấu cách thừa ở tên tiêu đề cột trên Google Sheet\n  const cleanRow = {};\n  for (const [k, v] of Object.entries(row)) {\n    cleanRow[k.trim().toLowerCase()] = v;\n  }\n\n  const topic = String(cleanRow['key topic'] || '').trim();\n  const keyword = String(cleanRow['keyword'] || '').trim();\n  const status = String(cleanRow['status'] || cleanRow['trạng thái'] || '').trim().toLowerCase();\n\n  // Gom danh sách Keyword đã đăng để làm bộ nhớ chống trùng lặp cho AI\n  if ((status === 'published' || status === 'đã đăng') && keyword !== '') {\n    publishedKeywords.push(keyword);\n  }\n\n  // Lấy dòng 'draft' đầu tiên có Key topic hợp lệ để viết bài hôm nay\n  if (!targetRow && (status === 'draft' || status === 'chưa đăng') && topic !== '') {\n    targetRow = {\n      row_number: row.row_number,\n      key_topic: topic,\n      keyword: keyword,\n      status: status\n    };\n  }\n}\n\nif (!targetRow) {\n  return [];\n}\n\nreturn [\n  {\n    json: {\n      row_number: targetRow.row_number,\n      key_topic: targetRow.key_topic,\n      used_keywords: publishedKeywords.length > 0 ? publishedKeywords.join(', ') : 'Chưa có'\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        0
+      ],
+      "id": "6932108a-94aa-47a1-885d-f27bb7c5d146",
+      "name": "Lọc Key"
+    },
+    {
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "4aIaPQFAZkkuOSzg",
+          "cachedResultName": "EVODA AI SEO Content Agent (flow)"
+        },
+        "message": "=Chủ đề gốc (Seed Topic): {{ $json.key_topic }}\nDanh sách từ khóa ĐÃ ĐĂNG (TUYỆT ĐỐI KHÔNG CHỌN TRÙNG): {{ $json.used_keywords }}",
+        "advanced": {}
+      },
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        656,
+        -48
+      ],
+      "id": "3abded3d-efa9-42ff-bfb3-cd9fc182879c",
+      "name": "Message an Agent"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c",
+          "mode": "list",
+          "cachedResultName": "content n8n workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 909625162,
+          "mode": "list",
+          "cachedResultName": "Trang tính2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Cm40FFhq4KMnmz65UsL9Qn1iezkuH8mO_Wh9VShq65c/edit#gid=909625162"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Key topic": "={{ $('Code in JavaScript').first().json.key_topic }}",
+            "Keyword": "={{ $('Code in JavaScript').first().json.primary_keyword }}",
+            "URL": "={{ $('Code in JavaScript').first().json.post_url }}",
+            "row_number": "={{ $('Code in JavaScript').first().json.row_number }}",
+            "Status": "={{ $('Code in JavaScript').first().json.status }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Key topic",
+              "displayName": "Key topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        0
+      ],
+      "id": "eb1e2d2f-824e-4ad3-b185-8cd8af18df57",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "tuOy5RQJUTSiSOvQ",
+          "name": "Google Service Account account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Lọc Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Edit a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit a file": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lọc Key": {
+      "main": [
+        [
+          {
+            "node": "Message an Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message an Agent": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "fafb3496-10fb-40ca-82f4-bfeedf01ed93",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22761da4d7ed1ca20b4919a34225960f203ac85ac56eb1c5a9bc2a9b3acbae9d"
+  },
+  "nodeGroups": [],
+  "id": "fN2nZRR2VNhnNUzz",
+  "tags": []
+}
