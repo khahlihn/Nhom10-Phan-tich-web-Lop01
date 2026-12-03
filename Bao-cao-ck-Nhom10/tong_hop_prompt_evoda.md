@@ -202,3 +202,196 @@ CÁCH LÀM VIỆC
 
 ### Prompt 27 — `30/11/2026 03:01:37`
 > có tôi muốn muốn tự thao tác nhanh
+
+# Tổng hợp prompt của bạn — chat "Website fixes needed" (Evoda)
+
+Nguồn: file export conversations.json. Giờ hiển thị theo GMT+7 (Việt Nam). Prompt chỉ có ảnh/file đính kèm được ghi rõ tên file.
+
+Lưu ý: chat này bắt đầu từ web đang làm dở (fixweb.pdf); prompt gốc nhắc tên Evoda chỉ xuất hiện từ 13/10, nhưng toàn bộ nội dung về GitHub, Netlify, Cloudflare, trang quản trị, Google Analytics đều thuộc dự án website này theo bộ nhớ của tôi.
+
+
+## 30/09/2026
+
+1. **09:24** — đây là web mà chúng tôi đang thực hiện dở dang, tuy nhiên còn cần sửa 1 vài phần sau, bạn hãy giúp tôi sửa nó.  
+   📎 fixweb.pdf
+
+## 02/10/2026
+
+2. **20:47** — hướng dẫn tôi cách add gmail của đồng nghiệp vào repo github
+3. **20:49** — add people ở đâu  
+   📎 1790948948799_image.png
+4. **20:51** — add đồng nghiệp vào netlify ntn  
+   📎 1790949080320_image.png
+5. **20:52** — rồi ntn nữa  
+   📎 1790949161688_image.png
+6. **20:54** — hướng dẫn tôi cách tạo admin page
+7. **20:58** — dùng để thay ảnh, text, giá
+8. **21:04** — ntn nữa sau bước 1  
+   📎 1790949872565_image.png
+9. **21:08** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1790950078359_image.png
+10. **21:09** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1790950180131_image.png
+11. **21:14** — tôi đã tạo xong, tôi cần làm ntn để bạn bè tôi có thể vào
+12. **22:22** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1790954574278_image.png
+
+## 03/10/2026
+
+13. **23:11** — tôi cần bạn giúp tôi sửa các điều sau như nội dung trong ảnh. Ngoài ra với nội dung cuối cùng là sửa link dẫn đến trực tiếp từng sản phẩm trên tiktok nếu bạn làm được thì làm, còn không thì thôi.  
+   📎 1791043830655_image.png, 1791043844919_image.png
+14. **23:22** — bạn có thể giúp tôi chuyển link chia sẻ của người khác thành link chia sẻ từ chính shop k
+15. **23:36** — ra đúng luôn  
+   📎 1791045368167_image.png
+16. **23:40** — có người khác hôm qua upfile tôi cần làm sao biết là file hqua ngkhac up có update gì hơn với file tài liệu hiện tại bạn đang làm cho t  
+   📎 1791045558120_image.png
+17. **23:56** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 câu chuyện thương hiệu.jpg, BANNER.jpg, 1791046564245_image.png
+
+## 04/10/2026
+
+18. **00:04** — bị lỗi r  
+   📎 1791047077453_image.png, 1791047087343_image.png
+19. **00:17** — ảnh bị thiếu mặt r, tôi muốn ảnh thấy mặt  
+   📎 1791047817324_image.png
+20. **00:21** — hướng dẫn cụ thể bước 2
+21. **00:24** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791048238444_image.png
+22. **00:27** — dịch  
+   📎 1791048443841_image.png
+23. **00:30** — bao giờ mới đến chu kỳ mới  
+   📎 1791048621598_image.png
+24. **00:32** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791048774684_image.png
+25. **00:36** — vậy nếu bây giờ tôi lưu toàn bộ code hiện tại trên github rồi tạo netlify mới thì có ổn k
+
+## 06/10/2026
+
+26. **23:46** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305169973_image.png
+27. **23:47** — thế tôi tạo một repo mới trên netlify thì có hợp lí k
+28. **23:48** — thế chuyển qua vercel thì sao
+29. **23:50** — nên làm vercel hay cloudflare
+30. **23:51** — cloudflare thì sau này có mua tên miền các thứ đượck
+31. **23:52** — vậy giờ hướng dẫn tôi chuyển code web qua cloudflare
+32. **23:54** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305658476_image.png
+33. **23:54** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305678958_image.png
+34. **23:55** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305727604_image.png
+35. **23:55** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305755085_image.png
+36. **23:57** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305825899_image.png
+37. **23:58** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791305893729_image.png
+
+## 07/10/2026
+
+38. **00:00** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306032325_image.png
+39. **00:01** — nếu để 1 nửa màn hình thì nhìn thấy được  
+   📎 1791306074576_image.png
+40. **00:03** — hướng dẫn tôi từng bước ă đi
+41. **00:06** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306402888_image.png
+42. **00:09** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306543816_image.png
+43. **00:10** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306630707_image.png
+44. **00:11** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306660533_image.png
+45. **00:12** — mục này mặt đã hiện đủ đâu  
+   📎 1791306630707_image.png
+46. **00:13** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306805596_image.png
+47. **00:17** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791306997221_image.png, Screenshot 2026-10-07 001630.png
+48. **00:17** — hướng dẫn từng bước xóa
+49. **00:19** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791307175072_image.png
+50. **00:20** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791307221293_image.png
+51. **00:23** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791307393598_image.png
+52. **00:25** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791307526636_image.png
+53. **00:26** — mọi thứ ổn r
+54. **00:31** — 1,2,3 xong r. làm 4 đi
+
+## 08/10/2026
+
+55. **23:08** — đổi giúp t phần sứ mệnh thành nội dung như thế này. và thay ảnh ở phần triết lí thiết kế thành ảnh bên phải tôi gửi  
+   📎 1791475489315_image.png, 1791475581833_image.png, câu chuyện thương hiệu.jpg
+56. **23:11** — hướng dẫn từng bước
+57. **23:19** — hướng dẫn tôi cách tạo trang quản trị và cài Google analytics
+58. **23:21** — hướng dẫn lại tôi tạo trang quản trị, tôi ch làm gì cả
+59. **23:28** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791476920969_image.png
+60. **23:34** — tôi đến bước này giờ làm ntn  
+   📎 1791477187059_image.png
+61. **23:38** — nút ba chấm cạnh bản delpy trên cùng và nút retry delpoyment ở đâu  
+   📎 1791477492319_image.png
+62. **23:44** — tôi muốn hỏi trang quản trị bằng cloudflare này có bị limit credit
+63. **23:51** — bây giờ hướng dẫn t cài ga
+
+## 09/10/2026
+
+64. **00:07** — đây là gì  
+   📎 1791479198955_image.png
+65. **00:18** — như này là cài xong GA chưa  
+   📎 1791479919778_image.png
+66. **00:23** — nếu sau này bên shop chính chủ mua tên miền thì có cần trang quản trị kia nữa k
+67. **00:27** — có thể cải thiện giao diện của trang quản trị để dễ dùng hơn không, kiểu như giao diện trang quản trị của wordpress í
+68. **00:39** — là gì  
+   📎 1791481169530_image.png
+69. **00:43** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791481383325_image.png
+70. **11:34** — cái form nhận tin ở chân trang này, tôi muốn quản lí được những mail nào đã điền vào và yêu cầu nhận tin thì làm ntn  
+   📎 1791520413092_image.png
+71. **11:54** — có 2 thứ tôi cần bạn làm, 1 là sửa lại trang quản trị, của bên khác nhìn dễ dùng ntn, và làm cái gs sheet quản lí mail . vậy tôi nên làm cái nào trước là hợp lý nhất  
+   📎 1791521611463_image.png
+72. **12:54** — oke thử phác thảo trước bản thiết kế trang quản trị để tôi xem có hợp lý để thay đổi hay k
+
+## 10/10/2026
+
+73. **12:09** — b có thể tạo link utm ở trên tiktok rồi gắn lên website được không
+74. **12:32** — ok, tạm bỏ qua cái này, bây giờ giúp tôi tạo cái gg sheet mail và sửa trang quản trị, cái nào nên làm trc bảo tôi
+75. **12:52** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791611564436_image.png
+76. **13:01** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791612011366_image.png
+77. **13:39** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791614355542_image.png
+78. **13:40** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791614435678_image.png
+79. **13:41** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791614504482_image.png
+80. **13:45** — đây là link url : https://script.google.com/macros/s/AKfycbwQ1sR6K1Y2bf0bIg43FIqjqpZF5KQ9eNHt9jdCg3UBvz81d6SFszSBqUXkv4mkw-S5/exec  . còn đây là id triển khai :   AKfycbwQ1sR6K1Y2bf0bIg43FIqjqpZF5KQ9eNHt9jdCg3UBvz81d6SFszSBqUXkv4mkw-S5  
+   📎 1791614504482_image.png
+81. **13:50** — xóa cái tác vụ link utm cho tiktok đi, tôi k cần làm cái đó
+82. **13:53** — tôi đã up lên github, hd tôi cách test email  
+   📎 1791615205291_image.png
+83. **13:58** — oke r nha, bây giờ hướng dẫn tôi làm lại trang quản trị
+84. **14:27** — mở apps scipt ntn  
+   📎 1791617264324_image.png
+85. **14:29** — rồi làm ntn nữa  
+   📎 1791617351895_image.png
+86. **14:30** — tự tạo mã ô giá trị để tôi sao chép
+87. **14:31** — như này rồi làm gì tiếp theo  
+   📎 1791617498677_image.png
+88. **14:33** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791617594079_image.png
+89. **14:34** — hdan cụ thể làm b4  
+   📎 1791617671803_image.png
+90. **14:36** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791617817328_image.png
+91. **14:38** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791617891518_image.png
+92. **14:39** — _(chỉ gửi ảnh/file đính kèm)_  
+   📎 1791617945688_image.png
+93. **14:43** — tiếp theo là nghiên cứu lại cái utm theo ý kiến này  
+   📎 1791618216220_image.png
+94. **23:19** — giúp tôi điều chỉnh web theo ý kiến trong ảnh đầu tiên và xóa phần trang quản trị cũ  
+   📎 1791649103253_image.png, 1791649130699_image.png
